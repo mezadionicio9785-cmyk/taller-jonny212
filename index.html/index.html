@@ -1,0 +1,549 @@
+# PREMIUM LANDING PAGE — TALLER MECÁNICO
+
+Guarda este archivo como `index.html`.
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jonny Motors Premium</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:999;
+background:rgba(0,0,0,0.7);
+backdrop-filter:blur(12px);
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 8%;
+}
+
+.logo-wrapper{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.logo-icon{
+width:42px;
+height:42px;
+object-fit:contain;
+filter:drop-shadow(0 0 10px rgba(255,208,0,0.6));
+}
+
+.logo{
+font-size:30px;
+font-weight:800;
+color:#ffd000;
+text-shadow:0 0 20px #ffd000;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:30px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#ffd000;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:120px 10%;
+background:
+linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),
+url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1920&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+position:relative;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+width:500px;
+height:500px;
+background:#ffd000;
+filter:blur(180px);
+opacity:0.12;
+animation:float 6s infinite alternate;
+}
+
+@keyframes float{
+0%{transform:translateY(-20px);}
+100%{transform:translateY(30px);}
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+animation:fadeUp 1.2s ease;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.hero h1{
+font-size:72px;
+font-weight:800;
+margin-bottom:20px;
+}
+
+.hero h1 span{
+color:#ffd000;
+text-shadow:0 0 25px #ffd000;
+}
+
+.hero p{
+font-size:20px;
+max-width:750px;
+margin:auto;
+color:#d5d5d5;
+margin-bottom:40px;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:16px 34px;
+border-radius:14px;
+font-size:16px;
+font-weight:700;
+text-decoration:none;
+transition:0.35s;
+display:inline-block;
+}
+
+.btn-whatsapp{
+background:#25D366;
+color:white;
+box-shadow:0 0 20px rgba(37,211,102,0.5);
+}
+
+.btn-whatsapp:hover{
+transform:translateY(-5px) scale(1.03);
+}
+
+.btn-cita{
+background:#ffd000;
+color:black;
+box-shadow:0 0 20px rgba(255,208,0,0.5);
+}
+
+.btn-cita:hover{
+transform:translateY(-5px) scale(1.03);
+}
+
+.section{
+padding:110px 8%;
+}
+
+.section-title{
+font-size:48px;
+text-align:center;
+margin-bottom:70px;
+color:#ffd000;
+}
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+.card{
+background:#111;
+padding:35px;
+border-radius:24px;
+border:1px solid rgba(255,255,255,0.05);
+transition:0.4s;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:'';
+position:absolute;
+top:-50%;
+left:-50%;
+width:200%;
+height:200%;
+background:linear-gradient(45deg,transparent,#ffd00020,transparent);
+transform:rotate(25deg);
+}
+
+.card:hover{
+transform:translateY(-12px);
+box-shadow:0 0 30px rgba(255,208,0,0.15);
+}
+
+.card h3{
+font-size:24px;
+margin-bottom:15px;
+color:#ffd000;
+}
+
+.card p{
+color:#cfcfcf;
+line-height:1.7;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.gallery img{
+width:100%;
+height:260px;
+object-fit:cover;
+border-radius:20px;
+transition:0.4s;
+cursor:pointer;
+}
+
+.gallery img:hover{
+transform:scale(1.04);
+}
+
+.form-container{
+max-width:700px;
+margin:auto;
+background:#111;
+padding:40px;
+border-radius:24px;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.form-group{
+margin-bottom:20px;
+}
+
+input,
+textarea{
+width:100%;
+padding:16px;
+background:#1b1b1b;
+border:none;
+outline:none;
+color:white;
+border-radius:14px;
+font-size:16px;
+}
+
+textarea{
+height:160px;
+resize:none;
+}
+
+.submit-btn{
+width:100%;
+padding:18px;
+background:#ffd000;
+border:none;
+border-radius:14px;
+font-size:18px;
+font-weight:700;
+cursor:pointer;
+transition:0.3s;
+}
+
+.submit-btn:hover{
+transform:scale(1.02);
+}
+
+footer{
+background:black;
+padding:40px;
+text-align:center;
+color:#8d8d8d;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:42px;
+}
+
+.hero p{
+font-size:16px;
+}
+
+nav ul{
+display:none;
+}
+
+.section-title{
+font-size:36px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<div class="navbar">
+<div class="logo-wrapper">
+<img class="logo-icon" src="https://cdn-icons-png.flaticon.com/512/741/741407.png">
+<div class="logo">Jonny Motors</div>
+</div>
+
+<nav>
+<ul>
+<li><a href="#inicio">Inicio</a></li>
+<li><a href="#servicios">Servicios</a></li>
+<li><a href="#galeria">Galería</a></li>
+<li><a href="#contacto">Contacto</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="inicio">
+<div class="hero-content">
+
+<h1>Potencia Tu <span>Vehículo</span></h1>
+
+<p>
+Servicio automotriz premium con tecnología moderna,
+diagnóstico computarizado y atención profesional.
+</p>
+
+<div class="buttons">
+
+<a class="btn btn-whatsapp"
+href="https://wa.me/51999999999?text=Hola,%20quiero%20información%20sobre%20el%20taller"
+target="_blank">
+WhatsApp
+</a>
+
+<a class="btn btn-cita" href="#contacto">
+Agendar Cita
+</a>
+
+</div>
+
+</div>
+</section>
+
+<section class="section" id="servicios">
+
+<h2 class="section-title">Servicios Premium</h2>
+
+<div class="services">
+
+<div class="card">
+<h3>Mecánica General</h3>
+<p>
+Reparación avanzada de motores, suspensión,
+frenos y sistemas electrónicos.
+</p>
+</div>
+
+<div class="card">
+<h3>Escaneo Computarizado</h3>
+<p>
+Diagnóstico digital profesional para detectar
+fallas en segundos.
+</p>
+</div>
+
+<div class="card">
+<h3>Mantenimiento Completo</h3>
+<p>
+Cambio de aceite, afinamiento,
+revisión y mantenimiento preventivo.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="galeria">
+
+<h2 class="section-title">Galería de Autos</h2>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1494905998402-395d579af36f?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1542282088-fe8426682b8f?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=1200&auto=format&fit=crop">
+
+</div>
+
+</section>
+
+<section class="section" id="comentarios">
+
+<h2 class="section-title">Lo Que Dicen Nuestros Clientes</h2>
+
+<div class="services">
+
+<div class="card">
+<h3>⭐ Carlos Mendoza</h3>
+<p>
+Excelente atención. Mi auto quedó como nuevo y la atención fue muy rápida.
+</p>
+</div>
+
+<div class="card">
+<h3>⭐ Andrea López</h3>
+<p>
+Muy profesionales y honestos. Me explicaron cada detalle de la reparación.
+</p>
+</div>
+
+<div class="card">
+<h3>⭐ Luis Ramírez</h3>
+<p>
+El mejor taller al que he llevado mi carro. Buen precio y servicio premium.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="contacto">
+
+<h2 class="section-title">Agenda Tu Cita</h2>
+
+<div class="form-container">
+
+<form id="contact-form">
+
+<div class="form-group">
+<input type="text" name="user_name" placeholder="Tu nombre" required>
+</div>
+
+<div class="form-group">
+<input type="email" name="user_email" placeholder="Tu correo" required>
+</div>
+
+<div class="form-group">
+<input type="text" name="subject" placeholder="Asunto" required>
+</div>
+
+<div class="form-group">
+<textarea name="message" placeholder="Escribe tu mensaje" required></textarea>
+</div>
+
+<button type="submit" class="submit-btn">
+Enviar Solicitud
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Jonny Motors Premium — Todos los derechos reservados
+</footer>
+
+<script>
+
+emailjs.init('TU_PUBLIC_KEY');
+
+const form = document.getElementById('contact-form');
+
+form.addEventListener('submit', function(e){
+
+    e.preventDefault();
+
+    emailjs.sendForm(
+        'TU_SERVICE_ID',
+        'TU_TEMPLATE_ID',
+        this
+    )
+    .then(function(){
+
+        alert('Mensaje enviado correctamente');
+        form.reset();
+
+    }, function(error){
+
+        alert('Error al enviar mensaje');
+        console.log(error);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
+```
+
